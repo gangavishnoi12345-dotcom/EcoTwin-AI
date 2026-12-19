@@ -1,6 +1,6 @@
 # EcoTwin AI — Sustainable City Simulator
 
-A beginner-friendly C++17 project for first-year B.Tech AI & ML. Enter a city’s population, budget and pollution score to produce an illustrative sustainability plan. An optional local generative AI model expands the plan with suggestions and trade-offs.
+A beginner-friendly C++ project for first-year B.Tech AI & ML. Enter a city’s population, budget and pollution score to produce an illustrative sustainability plan. An optional local generative AI model expands the plan with suggestions and trade-offs.
 
 ## Colour dashboard
 
