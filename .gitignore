@@ -1,0 +1,10 @@
+build/
+*.exe
+ecotwin
+*.obj
+*.o
+__pycache__/
+city_plan.txt
+city_prompt.txt
+ai_plan.txt
+.vscode/

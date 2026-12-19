@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoTwin AI | City Planning Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5ef;color:#18372e;font-family:Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #63a882;outline-offset:3px}
+header{background:#143d31;color:#fff;padding:17px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:750;letter-spacing:-1px}.logo{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:#b7e47b;color:#143d31}
+.tag{font-size:12px;border:1px solid #719786;border-radius:20px;padding:7px 12px;color:#d9efdf}
+main{max-width:1280px;margin:auto;padding:26px max(4vw,18px) 48px}
+.hero{position:relative;overflow:hidden;background:#dbeedb;border:1px solid #c8dfcb;border-radius:24px;min-height:195px;display:flex;align-items:center;padding:28px 32px}
+.hero-copy{position:relative;z-index:1;max-width:58%}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:#286144;text-transform:uppercase}
+h1{font-size:clamp(29px,4.3vw,53px);line-height:1.06;letter-spacing:-2px;margin:10px 0;color:#173e30}
+.hero p{margin:0;color:#365c49;line-height:1.5}.city-art{position:absolute;right:0;bottom:0;width:48%;height:100%}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;margin-top:22px;align-items:start}
+.panel{background:white;border:1px solid #dce5d9;border-radius:19px;padding:21px;box-shadow:0 3px 12px #22452b08}
+h2{font-size:20px;letter-spacing:-.5px;margin:0 0 6px}h3{font-size:16px;margin:0}p{line-height:1.5}.muted{color:#577064;font-size:13px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:650;margin:16px 0 7px}
+input[type=text],input[type=number]{width:100%;border:1px solid #cddbcf;border-radius:10px;background:#f8faf6;padding:11px;color:#18372e}
+input[type=range]{width:100%;accent-color:#287650}.range-label{display:flex;justify-content:space-between;align-items:baseline}.pill{color:#235c40;background:#e5f3e3;border-radius:12px;padding:3px 8px;font-size:12px}
+.primary,.secondary{border-radius:11px;padding:12px 15px;font-weight:700;border:1px solid transparent}
+.primary{background:#216a47;color:white;width:100%;margin-top:18px}.primary:hover{background:#174e34}
+.secondary{background:#f1f6ee;color:#24543b;border-color:#d5e3d3}.secondary:hover{background:#e3efdf}
+.hint{font-size:12px;color:#607568;margin:12px 0 0;line-height:1.5}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.metric{background:white;border:1px solid #dce5d9;border-radius:16px;padding:16px;min-width:0}
+.metric span{display:block;font-size:12px;color:#577064;font-weight:600}.metric strong{display:block;font-size:clamp(20px,2.6vw,31px);letter-spacing:-1px;margin:7px 0 3px;overflow-wrap:anywhere}.metric small{color:#63766b;font-size:11px}
+.chart-row{display:flex;align-items:center;gap:24px;margin-top:16px}.donut{width:125px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:#e4e9e2}
+.hole{width:72%;height:72%;background:white;border-radius:50%;display:grid;place-content:center;text-align:center}.hole strong{font-size:22px;letter-spacing:-1px}.hole small{font-size:10px;color:#577064}
+.legend{flex:1;min-width:0}.legend div{display:flex;align-items:center;gap:9px;font-size:13px;padding:5px 0}.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}.legend b{margin-left:auto;font-size:13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}.section-head h2{margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:1px solid #dce5d9;border-radius:16px;padding:16px;background:white;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:#edf4e7}
+.card p{font-size:13px;color:#50685a;margin:0}.cost{font-size:13px;font-weight:700;color:#216a47;margin-top:auto}
+.sdgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sdg{border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;color:#fff}
+.ai-panel{margin-top:16px}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions .primary{width:auto;margin:0}.ai-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6;background:#f6f9f4;border-radius:12px;padding:14px;margin:12px 0 0}
+footer{text-align:center;font-size:12px;color:#62766a;margin-top:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.hero-copy{max-width:66%}.city-art{width:40%}}
+@media(max-width:520px){.hero{padding:21px;min-height:175px}.hero-copy{max-width:100%}.city-art{opacity:.18;width:65%}.tag{display:none}.metrics{gap:6px}.metric{padding:10px}.cards{grid-template-columns:1fr}.chart-row{gap:12px}.donut{width:92px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 3C8 3 3 8 5 16c7 5 15 0 15-13Z"/><path d="M3 22 15 10"/></svg></span>EcoTwin AI</div>
+  <span class="tag">Sustainability Lab</span>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow">Urban planning simulator</div><h1>Design a greener city.</h1><p>Explore sustainable projects and build a plan within your city’s budget.</p></div>
+  <svg class="city-art" viewBox="0 0 480 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <circle cx="365" cy="39" r="25" fill="#f6d676"/><path d="M0 155 Q90 70 195 139 T480 105 V220 H0Z" fill="#b0d5b2"/>
+    <g fill="#649e80"><rect x="105" y="90" width="47" height="105" rx="3"/><rect x="158" y="65" width="53" height="128" rx="3"/><rect x="218" y="106" width="42" height="90"/><rect x="330" y="90" width="57" height="108" rx="3"/></g>
+    <g fill="#347259"><rect x="196" y="82" width="45" height="115" rx="3"/><path d="M278 193V76l25-15 25 15v117Z"/><rect x="394" y="117" width="44" height="79"/></g>
+    <g fill="#c7e4bb"><path d="M166 77h9v12h-9zm17 0h9v12h-9zm-17 20h9v12h-9zm17 0h9v12h-9zm-17 20h9v12h-9zm17 0h9v12h-9zm102-30h12v10h-12zm19 0h12v10h-12zm-19 19h12v10h-12zm19 0h12v10h-12zm-19 19h12v10h-12zm19 0h12v10h-12zm34-23h10v12h-10zm17 0h10v12h-10zm-17 20h10v12h-10zm17 0h10v12h-10z"/></g>
+    <path d="M0 191 Q105 169 220 192 T480 177 V220 H0Z" fill="#6da36b"/>
+    <g fill="#39784d"><circle cx="88" cy="170" r="16"/><circle cx="65" cy="181" r="12"/><circle cx="263" cy="175" r="15"/><circle cx="449" cy="165" r="18"/></g>
+    <path d="M180 220 Q250 194 350 220" fill="#d7e8ba"/>
+  </svg>
+</section>
+<div class="layout">
+  <form class="panel" id="controls">
+    <h2>City inputs</h2><p class="muted">Set your scenario to generate a plan.</p>
+    <label for="city">City name</label><input id="city" type="text" maxlength="80" value="Greenfield" required>
+    <label for="population">Population</label><input id="population" type="number" min="1" max="10000000" step="1" value="10000" required>
+    <label for="budget">Budget (lakh INR)</label><input id="budget" type="number" min="0" max="100000000" step="any" value="100" required>
+    <label for="pollution" class="range-label">Pollution score <span class="pill" id="score">80 / 100</span></label>
+    <input id="pollution" type="range" min="0" max="100" step="1" value="80">
+    <button class="primary" type="submit">Generate city plan</button>
+    <button class="secondary" type="button" id="reset" style="width:100%;margin-top:8px">Reset demo</button>
+    <p class="hint">Costs are illustrative. Pollution is a user-defined score from 0 to 100.</p>
+  </form>
+  <div>
+    <div class="metrics">
+      <div class="metric"><span>Estimated spend</span><strong id="spent">—</strong><small>lakh INR</small></div>
+      <div class="metric"><span>Budget left</span><strong id="left">—</strong><small>lakh INR</small></div>
+      <div class="metric"><span>Pollution</span><strong id="level">—</strong><small id="levelScore">Score</small></div>
+    </div>
+    <section class="panel">
+      <h2>Budget allocation</h2><p class="muted" id="chartCaption">Selected projects and remaining funds</p>
+      <div class="chart-row"><div class="donut" id="donut" role="img" aria-label="Budget allocation chart"><div class="hole"><strong id="percent">0%</strong><small>allocated</small></div></div><div class="legend" id="legend"></div></div>
+    </section>
+    <div class="section-head"><h2>Recommended projects</h2><button class="secondary" id="export" type="button">Save report</button></div>
+    <div class="cards" id="cards"></div>
+    <section class="panel" style="margin-top:16px"><h3>Linked sustainability goals</h3>
+      <div class="sdgs"><span class="sdg" style="background:#916000">SDG 7 · Clean Energy</span><span class="sdg" style="background:#a54c17">SDG 11 · Sustainable Cities</span><span class="sdg" style="background:#376745">SDG 13 · Climate Action</span></div>
+    </section>
+    <section class="panel ai-panel"><h2>Generative AI advisor</h2><p class="muted" id="aiStatus">Start the included server and local Ollama model to enable AI suggestions.</p>
+      <div class="actions"><button class="primary" type="button" id="aiButton" disabled style="opacity:.55">Generate AI suggestions</button></div>
+      <div class="ai-text" id="aiText" hidden></div>
+    </section>
+  </div>
+</div>
+<footer>EcoTwin AI · Educational prototype · Validate estimates before real-world use</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const options = [
+  {name:"Electric public buses",cost:45,benefit:"Reduce transport exhaust",icon:"🚌",color:"#347b59"},
+  {name:"Rooftop solar",cost:30,benefit:"Increase renewable electricity",icon:"☀️",color:"#e3aa3d"},
+  {name:"Rainwater harvesting",cost:12,benefit:"Conserve freshwater",icon:"💧",color:"#4a94ad"},
+  {name:"Urban green spaces",cost:18,benefit:"Provide shade and habitat",icon:"🌳",color:"#77a85b"},
+  {name:"Waste segregation",cost:15,benefit:"Improve material recovery",icon:"♻️",color:"#8d78ae"}
+];
+let current = null, server = false, busy = false;
+const fmt = n => n.toLocaleString("en-IN",{maximumFractionDigits:2,minimumFractionDigits:2});
+function readCity(){
+  return {name:$("city").value.trim() || "Demo City",population:Number($("population").value),
+    budget:Number($("budget").value),pollution:Number($("pollution").value)};
+}
+function calculate(city){
+  const scale=Math.max(.1,city.population/10000);
+  const order=city.pollution>=70 ? [1,0,2,3,4] : [2,3,4,0,1];
+  let remaining=city.budget; const selected=[];
+  for(const i of order){const p=options[i], cost=p.cost*scale;
+    if(cost<=remaining+1e-9){selected.push({...p,cost});remaining-=cost;}}
+  return {city,selected,remaining:Math.max(0,remaining),spent:selected.reduce((s,p)=>s+p.cost,0)};
+}
+function element(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
+function render(plan){
+  current=plan;
+  $("spent").textContent=fmt(plan.spent);$("left").textContent=fmt(plan.remaining);
+  $("level").textContent=plan.city.pollution>=70?"High":plan.city.pollution>=40?"Moderate":"Low";
+  $("levelScore").textContent=plan.city.pollution+" / 100 score";
+  $("chartCaption").textContent=plan.city.name+" · Population "+plan.city.population.toLocaleString("en-IN");
+  const parts=plan.selected.map(p=>({name:p.name,cost:p.cost,color:p.color}));
+  parts.push({name:"Remaining budget",cost:plan.remaining,color:"#dce4da"});
+  let position=0;const stops=[];$("legend").replaceChildren();
+  for(const p of parts){
+    const end=position+(plan.city.budget ? p.cost/plan.city.budget*100 : 0);
+    stops.push(p.color+" "+position+"% "+end+"%");position=end;
+    const row=element("div"),dot=element("span","dot");dot.style.background=p.color;
+    row.append(dot,element("span","",p.name),element("b","",fmt(p.cost)));$("legend").append(row);
+  }
+  $("donut").style.background=plan.city.budget?"conic-gradient("+stops.join(",")+")":"#dce4da";
+  const pct=plan.city.budget?Math.round(plan.spent/plan.city.budget*100):0;
+  $("percent").textContent=pct+"%";$("donut").setAttribute("aria-label",pct+" percent of budget allocated");
+  $("cards").replaceChildren();
+  for(const p of plan.selected){
+    const card=element("article","card");
+    card.append(element("span","icon",p.icon),element("h3","",p.name),element("p","",p.benefit),element("span","cost",fmt(p.cost)+" lakh INR"));
+    $("cards").append(card);
+  }
+  if(!plan.selected.length)$("cards").append(element("p","muted","No sample project fits this budget."));
+  $("aiText").hidden=true;
+}
+function reportText(p){
+  return ["EcoTwin AI — Sustainable City Plan","City: "+p.city.name,"Population: "+p.city.population,
+    "Budget: "+fmt(p.city.budget)+" lakh INR","Pollution: "+p.city.pollution+"/100","",
+    ...p.selected.map(x=>x.name+" | "+fmt(x.cost)+" lakh INR | "+x.benefit),
+    "Estimated spend: "+fmt(p.spent)+" lakh INR","Remaining: "+fmt(p.remaining)+" lakh INR",
+    "Illustrative estimates only."].join("\n");
+}
+$("pollution").addEventListener("input",()=>$("score").textContent=$("pollution").value+" / 100");
+$("controls").addEventListener("submit",e=>{e.preventDefault();if(!busy)render(calculate(readCity()));});
+$("reset").onclick=()=>{if(busy)return;$("controls").reset();$("score").textContent="80 / 100";render(calculate(readCity()));};
+$("export").onclick=()=>{const blob=new Blob([reportText(current)],{type:"text/plain"});const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="city-plan.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$("aiButton").onclick=async()=>{
+  if(!server||busy)return;busy=true;$("aiButton").disabled=true;$("aiText").hidden=false;$("aiText").textContent="Generating suggestions…";
+  try{
+    const response=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(current.city)});
+    const data=await response.json();if(!response.ok)throw new Error(data.error||"AI request failed");
+    $("aiText").textContent=data.text;
+  }catch(e){$("aiText").textContent="AI unavailable: "+e.message;}
+  finally{busy=false;$("aiButton").disabled=false;}
+};
+render(calculate(readCity()));
+if(location.protocol==="http:" && ["localhost","127.0.0.1"].includes(location.hostname)){
+  fetch("/api/status").then(r=>r.json()).then(s=>{
+    if(!s.ready){$("aiStatus").textContent="Compile the C++ simulator first, then restart the server.";return;}
+    server=true;$("aiButton").disabled=false;$("aiButton").style.opacity="1";
+    $("aiStatus").textContent="C++ backend ready. AI requests use your local Ollama model.";
+  }).catch(()=>{});
+}
+</script>
+</body>
+</html>
